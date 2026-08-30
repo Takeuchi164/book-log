@@ -28,7 +28,7 @@ Figmaで作成した実際の画面デザインと、ボタン操作による画
 <img width="10201" height="6871" alt="wireframe" src="https://github.com/user-attachments/assets/45b62b03-c71d-4876-a1c1-720514494931" />
 
 ## Class Diagram
-ava（Spring Boot）のバックエンドにおける、コントローラー・サービス・リポジトリ・エンティティなどのクラス構造や、オブジェクト同士の関係性を表したクラス図です。
+ava（Spring Boot）のバックエンドにおける、コントローラー・サービス・リポジトリ・エンティティなどのクラス構造や、オブジェクト同士の関係性を表したクラス図です。draw.ioで作成しました。
 
 ### 閲覧機能
 <img width="696" height="492" alt="class-diagram2" src="https://github.com/user-attachments/assets/5c400b79-b17d-463a-a2ae-e388c51f4c04" />
@@ -38,7 +38,7 @@ ava（Spring Boot）のバックエンドにおける、コントローラー・
 
 
 ## Database Design (ER Diagram)
-MariaDBでのデータ管理を行うためのテーブル設計および、テーブル同士のリレーション（繋がり）を可視化したER図です。
+MariaDBでのデータ管理を行うためのテーブル設計および、テーブル同士のリレーション（繋がり）を可視化したER図です。draw.ioで作成しました。
 
 ### 閲覧機能
 <img width="1159" height="784" alt="er-diagram1" src="https://github.com/user-attachments/assets/ff20f2ee-6d2b-4330-8756-fd9c7b8def25" />
