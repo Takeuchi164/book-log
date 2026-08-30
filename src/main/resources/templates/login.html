@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1><a href="/">BookLog</a></h1>
+            <ul>
+                <li><a href="/reviews">新着感想</a></li>
+                <li><a href="/reviews/search">検索</a></li>
+                <li><a href="/reviews/mypage">投稿一覧</a></li>
+                <li><a href="/reviews/post">新規投稿</a></li>
+            </ul>
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                <button class="btmb btmb-logout" type="submit" value="ログアウト">ログアウト</button>
+            </form>
+            <a sec:authorize="isAnonymous()" th:href="@{/login}">
+                <button class="btmb btmb-login">ログイン</button>
+            </a>
+        </nav>
+    </header>
+    <main>
+        <div class="table-container">
+            <div class="sec-center">
+                <h2>ログイン</h2>
+                <div class="form-line">
+                    <div class="formSec">                
+                        <!-- エラー表示 -->
+                        <div th:if="${param.error}">
+                            <p class="message1" style="color: red;">usernameまたはpasswordが違います</p>
+                        </div>
+                        <!-- ログアウト表示 -->
+                        <div th:if="${param.logout}">
+                            <p class="message1" style="color: blue;">ログアウトしました</p>
+                        </div>
+                        <!-- ユーザー登録完了表示 -->
+                        <p  class="message1" th:if="${message}" th:text="${message}" style="color: green;">
+                            処理完了メッセージ
+                        </p>
+                        <form th:action="@{/authentication}" method="post">
+                            <div><!-- ログインID -->
+                                <label class="label-form" for="loginIdInput">ログインID</label>
+                                <input class="formBox" type="text" id="loginIdInput" name="loginIdInput">
+                            </div>
+                            <div><!-- パスワード -->
+                                <label class="label-form" for="passwordInput">パスワード</label>
+                                <input class="formBox" type="password" id="passwordInput" name="passwordInput">
+                            </div>
+                            <div>
+                                <input  class="btmb btmb-form" type="submit" value="ログイン">
+                            </div>
+                        </form>
+                        <p class="message3">新規ユーザー登録は<a href="/login/register" style="text-decoration: underline;">こちら</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+<footer></footer>
+</html>

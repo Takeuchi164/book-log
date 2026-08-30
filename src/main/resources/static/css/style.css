@@ -1,0 +1,283 @@
+@charset "utf-8";
+
+/* 0003担当分 */
+/* 全体 */
+body {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:"wdth" 100;
+  color: #121212;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ヘッダー */
+header{
+  background-color: #C3A1A1;
+  padding: 30px 0px;
+}
+
+/* 黒ボタンの全体設定 */
+.btmb{
+  background-color: #121212;
+  color: white;
+  border-radius: 5px;
+  margin-right: 40px;
+  font-size: 18px;
+  font-weight:normal;
+}
+
+/* ログインボタン */
+.btmb-login{
+  padding: 18px 69px;
+  margin-right: 40px;
+}
+
+/* ログアウトボタン */
+.btmb-logout{
+  background-color: white;
+  border:2px solid #121212;
+  color: #121212;
+  padding: 18px 60px;
+  margin-right: 40px;
+}
+
+/* フォーム用ボタン */
+.btmb-form{
+  width: 100%;
+  padding: 15px 0px;
+  margin-top: 15px;
+  text-align: center;
+  font-size: 20px;
+}
+
+/* 検索ボタン */
+.btmb-search {
+  padding: 18px 87px;
+  font-size: 18px;
+  margin-top: 36px;
+  align-self: flex-end;
+  background: #121212 url(../images/Search.png) no-repeat 25px center/25px 25px;
+}
+
+/* ヘッダーの項目の並び */
+header nav{
+  display: flex;
+  align-items: center;
+}
+
+/* メニュー */
+header nav ul{
+  display: flex;
+  padding: 0 20px;
+}
+
+/* メニューの項目 */
+header nav ul li{
+  font-size: 18px;
+  padding: 0 20px;
+}
+
+/* ロゴ */
+header h1{
+  font-size: 24px;
+  font-weight: bold;
+  margin-right: auto;
+  margin-left: 50px;
+}
+
+/* 前のページへ戻るリンク */
+.back{
+  font-size: 18px;
+  padding: 40px 0px 40px 0px;
+  display: revert;
+  background-color: transparent;
+}
+
+/* main全体の設定 */
+main {
+  max-width: 1188px;
+  min-width: 400px;
+  margin: 30px auto 0;
+  text-align: left;
+  flex: 1;
+  width: 100%;
+}
+
+/* ページ名 */
+main h2{
+  font-size: 36px;
+  padding: 58px 0px 20px 0px;
+}
+
+/* 戻るリンクがある場合のページ名 */
+.page-title--with-back{
+  padding: 0px 0px 20px 0px;
+}
+
+/* 見出しと表の設定 */
+.table-container{
+  max-width: 1188px;
+  min-width: 400px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* 表全体設定 */
+table{
+  border-collapse: collapse;
+  font-size: 18px;
+  width: 100%;
+  max-width: 1188px;
+  min-width: 400px;
+}
+
+/* 文字が溢れたときの折り返し */
+td,th{
+  overflow-wrap: break-word;
+}
+
+/* 表の項目名設定 */
+th{
+  background-color: #644545;
+  color: white;
+  border: 2px solid white;
+  padding: 7px;
+}
+
+/* 表の項目名設定 */
+td{
+  border: 2px solid #121212;
+  padding: 7px;
+}
+
+/* リスト表色設定 */
+.tr-header{
+  background-color: #644545;
+  color: white;
+}
+
+/* リスト表幅設定 */
+.col-id{
+  width: 5%;
+}
+
+.col-title{
+  width: 31%;
+}
+
+.col-author{
+  width: 17%;
+}
+
+.col-genre{
+  width: 17%;
+}
+
+.col-progress{
+  width: 15%;
+}
+
+.col-user{
+  width: 15%;
+}
+
+/* 詳細表幅設定 */
+.detail-table th{
+  background-color: #644545;
+  color: white;
+  width: 10%;
+}
+
+.detail-table{
+  width: 90%;
+}
+
+/* 検索表設定 */
+.search-table th{
+  background-color: #644545;
+  color: white;
+  width: 10%;
+}
+
+.search-table td{
+  width: 90%; 
+}
+
+footer {
+  background-color: #C3A1A1 !important;
+  height: 40px !important;
+  margin-top: 50px;
+}
+
+/* 検索フォームのレイアウト */
+.search-form{
+  display: flex;
+  flex-direction: column;
+}
+
+.search-form select{
+  background: url(../images/Polygon.png) no-repeat left 5px center/15px 15px;
+  padding-left: 40px;
+}
+
+/* メッセージ上部表示 */
+.message1{
+  font-size: 18px;
+  padding-bottom: 9px;
+}
+
+/* メッセージ下部表示 */
+.message2{
+  display: inline-block;
+  font-size: 18px;
+  padding-top: 9px;
+}
+
+/* メッセージ下部左揃え表示 */
+.message3{
+  display: inline-block;
+  width: 100%;
+  font-size: 18px;
+  padding-top: 30px;
+  text-align: right;
+}
+
+/* 入力フォーム全体の大きさ */
+.formSec{
+  width: 600px;
+  margin: 0 auto;
+}
+
+/* 入力フォーム */
+.formBox{
+  border: 1px solid #121212;
+  background-color: white;
+  border-radius: 5px;
+  width: 100%;
+  margin: 15px 0px 15px 0px;
+  padding: 15px 8px;
+  font-size: 20px;
+}
+
+/* 入力フォームのラベル */
+.label-form{
+  font-size: 18px;
+}
+
+/* フォームを線で囲む */
+.form-line{
+  border: 2px solid rgb(187, 187, 187);
+  width: 700px;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+/* タイトルとフォームを中央に揃える */
+.sec-center{
+  width: 800px;
+  margin: 0 auto;
+}

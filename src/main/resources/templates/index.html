@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/style2.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookLog</title>
+</head>
+
+<body class="index">
+    <header>
+        <nav>
+            <h1><a href="/"></a>BookLog</h1>
+            <ul>
+                <li><a href="/reviews">新着感想</a></li>
+                <li><a href="/reviews/search">検索</a></li>
+                <li><a href="/reviews/mypage">投稿一覧</a></li>
+                <li><a href="/reviews/post">新規投稿</a></li>
+            </ul>
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                <button class="btmb btmb-logout" type="submit" value="ログアウト">ログアウト</button>
+            </form>
+            <a sec:authorize="isAnonymous()" th:href="@{/login}">
+                <button class="btmb btmb-login">ログイン</button>
+            </a>
+        </nav>
+    </header>
+    <main>
+        <h2 class="title">BookLog</h2>
+        <h3>言葉と、静けさを取り戻す。<br>
+            読んだ本も、これから読む本も。<br>
+            あなたと本棚の豊かな関係を記述するミニマルなスペース。</h3>
+        <p>
+            <span>
+                現代の読書は少し騒がしすぎるかもしれません。<br>
+                星をつけ、感想を競い、アルゴリズムに急かされる——。<br>
+                『BookLog』は、そんな喧騒から離れるためのミニマルな読書記録スペースです。<br>
+                レビューの比較も過剰なSNS機能もなく、あるのは個人的な体験とそこに置かれた言葉だけ。<br>
+                まだ開いていない積読も、あなたを形作る思考の一片です。<br>
+                「手元にある」という事実から自由に記録できます。他人の本棚を覗くときも評価や議論は不要。<br>
+                「誰かがこの本を手に取った」という静かな気配だけを感じる心地よい距離感を保ちます。<br>
+                分析ツールを削ぎ落とした素朴で美しいデジタル・ノート。<br>
+                他人の視線から離れ、自分自身のためだけに本を開く静かな読書生活を始めませんか。<br>
+            </span>
+        </p>
+    </main>
+    <footer></footer>
+</body>
+
+</html>

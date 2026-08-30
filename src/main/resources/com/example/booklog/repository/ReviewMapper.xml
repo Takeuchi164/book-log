@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.booklog.repository.ReviewMapper">
+
+	<!-- レビューを新規登録する -->
+	<insert id="createReview">
+		insert into reviews(userId,content,genreId,pages,price,purchaseDate,recordingDate,progressId,bookId)
+		values(#{user.id},#{content},#{genre.id},#{pages},#{price},#{purchaseDate},current_date,#{progress.id},#{book.id})
+	</insert>
+	
+	<!-- レビューを更新する -->
+	<update id="updateReview">
+		update reviews set content=#{content},genreId=#{genre.id},pages=#{pages},price=#{price},
+		purchaseDate=#{purchaseDate},recordingDate=current_date,progressId=#{progress.id}
+		where id=#{id}
+	</update>
+
+	<!-- レビューを削除する -->
+	<delete id="deleteReview">
+		delete from reviews
+		where id=#{id}
+	</delete>
+	
+	<!-- ジャンル名一覧を取得する -->
+	<select id="selectGenre" resultType="com.example.booklog.entity.Genre">
+		select id,name
+		from genres
+	</select>
+	
+	<!-- 進捗名一覧を取得する -->
+	<select id="selectProgress" resultType="com.example.booklog.entity.Progress">
+		select id,name
+		from progresses
+	</select>
+	
+	<!-- 指定されたIDに対応する感想を取得する -->
+	<select id="selectById" resultMap="ReviewWithBookResult">
+		select r.id,r.content,r.pages,r.price,r.purchaseDate,r.recordingDate,
+		b.title as bookTitle,a.name as bookAuthor,p.name as bookPublisher,u.id as userId,u.name as userName,pr.name as progressName,g.name as genreName
+		from reviews as r
+		left join books as b on r.bookId=b.id
+		left join authors as a on b.authorId=a.id
+		left join publishers as p on b.publisherId=p.id
+		left join users as u on r.userId=u.id
+		left join progresses as pr on r.progressId=pr.id
+		left join genres as g on r.genreId=g.id
+		where r.id = #{id}
+	</select>
+	
+	<!-- 感想一覧を取得する -->
+	<select id="selectAll" resultMap="ReviewWithBookResult">
+		select r.id,r.content,r.pages,r.price,r.purchaseDate,r.recordingDate,
+		b.title as bookTitle,a.name as bookAuthor,p.name as bookPublisher,u.name as userName,pr.name as progressName,g.name as genreName
+		from reviews as r
+		left join books as b on r.bookId=b.id
+		left join authors as a on b.authorId=a.id
+		left join publishers as p on b.publisherId=p.id
+		left join users as u on r.userId=u.id
+		left join progresses as pr on r.progressId=pr.id
+		left join genres as g on r.genreId=g.id
+		order by r.id desc
+	</select>
+	
+	<!-- 指定されたユーザーIDに対応する感想一覧を取得する -->
+	<select id="selectByUserId" resultMap="ReviewWithBookResult">
+		select r.id,r.content,r.pages,r.price,r.purchaseDate,r.recordingDate,
+		b.title as bookTitle,a.name as bookAuthor,p.name as bookPublisher,u.name as userName,pr.name as progressName,g.name as genreName
+		from reviews as r
+		left join books as b on r.bookId=b.id
+		left join authors as a on b.authorId=a.id
+		left join publishers as p on b.publisherId=p.id
+		left join users as u on r.userId=u.id
+		left join progresses as pr on r.progressId=pr.id
+		left join genres as g on r.genreId=g.id
+		where u.id = #{userId}
+	</select>
+	
+	<!-- 検索フォームの入力内容に対応する感想一覧を取得する -->
+	<select id="selectResults" resultMap="ReviewWithBookResult">
+		select r.id,r.content,r.pages,r.price,r.purchaseDate,r.recordingDate,
+		b.title as bookTitle,a.name as bookAuthor,p.name as bookPublisher,u.name as userName,pr.name as progressName,g.name as genreName
+		from reviews as r
+		left join books as b on r.bookId=b.id
+		left join authors as a on b.authorId=a.id
+		left join publishers as p on b.publisherId=p.id
+		left join users as u on r.userId=u.id
+		left join progresses as pr on r.progressId=pr.id
+		left join genres as g on r.genreId=g.id
+		<!-- 入力された値が正当かチェックする -->
+		<where>
+			<if test="genreId !=null">
+				and g.id = #{genreId}
+			</if>
+			<if test="progressId !=null">
+				and pr.id = #{progressId}
+			</if>
+		</where>
+	</select>	
+	
+	<!-- 感想と諸々の関係 -->
+	<resultMap id="ReviewWithBookResult"
+		type="com.example.booklog.entity.Review">
+		<!-- Reviewのマッピング -->
+		<id property="id" column="id" />
+		<result property="content" column="content" />
+		<result property="pages" column="pages" />
+		<result property="price" column="price" />
+		<result property="purchaseDate" column="purchaseDate" />
+		<result property="recordingDate" column="recordingDate" />
+		<!-- Reviewの中の1つ目のネスト: Book -->
+		<association property="book"
+			javaType="com.example.booklog.entity.Book">
+			<id property="id" column="bookId" />
+			<result property="title" column="bookTitle" />
+			<!-- Bookの中の1つ目のネスト: Author -->
+			<association property="author"
+			javaType="com.example.booklog.entity.Author">
+				<id property="id" column="authorId" />
+				<result property="name" column="bookAuthor" />
+			</association>
+			<!-- Bookの中の2つ目のネスト: Publisher -->
+			<association property="publisher"
+			javaType="com.example.booklog.entity.Publisher">
+				<id property="id" column="publisherId" />
+				<result property="name" column="bookPublisher" />
+			</association>
+		</association>
+		<!-- Reviewの中の2つ目のネスト: User -->
+		<association property="user"
+			javaType="com.example.booklog.entity.User">
+			<id property="id" column="userId" />
+			<result property="name" column="userName" />
+		</association>
+		<!-- Reviewの中の3つ目のネスト: Progress -->
+		<association property="progress"
+			javaType="com.example.booklog.entity.Progress">
+			<id property="id" column="progressId" />
+			<result property="name" column="progressName" />
+		</association>
+		<!-- Reviewの中の4つ目のネスト: Genre -->
+		<association property="genre"
+			javaType="com.example.booklog.entity.Genre">
+			<id property="id" column="genreId" />
+			<result property="name" column="genreName" />
+		</association>
+	</resultMap>
+	
+</mapper>

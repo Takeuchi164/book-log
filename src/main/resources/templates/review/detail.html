@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/reset.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/style2.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>感想詳細</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1>BookLog</h1>
+            <ul>
+                <li><a href="/reviews">新着感想</a></li>
+                <li><a href="/reviews/search">検索</a></li>
+                <li><a href="/reviews/mypage">投稿一覧</a></li>
+                <li><a href="/reviews/post">新規投稿</a></li>
+            </ul>
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                <button class="btmb btmb-logout" type="submit" value="ログアウト">ログアウト</button>
+            </form>
+            <a sec:authorize="isAnonymous()" th:href="@{/login}">
+                <button class="btmb btmb-login">ログイン</button>
+            </a>
+        </nav>
+    </header>
+    <main>
+        <h3 class="back"><a href="/reviews" style="text-decoration: underline;">＜前のページに戻る</a></h3>
+        <div class="table-container">
+            <h2 class="page-title--with-back">感想詳細</h2>
+            <table border="1">
+                <tbody class="detail-table">
+                    <tr>
+                        <th>id</th>
+                        <td th:text="${review.id}"></td>
+                    </tr>
+                    <tr>
+                        <th>タイトル</th>
+                        <td th:text="${review.bookTitle}"></td>
+                    </tr>
+                    <tr>
+                        <th>著者名</th>
+                        <td th:text="${review.bookAuthor}"></td>
+                    </tr>
+                    <tr>
+                        <th>出版社名</th>
+                        <td th:text="${review.bookPublisher}"></td>
+                    </tr>
+                    <tr>
+                        <th>記録者</th>
+                        <td th:text="${review.userName}"></td>
+                    </tr>
+                    <tr>
+                        <th>進捗</th>
+                        <td th:text="${review.progressName}"></td>
+                    </tr>
+                    <tr>
+                        <th>ジャンル</th>
+                        <td th:text="${review.genreName}"></td>
+                    </tr>
+                    <tr>
+                        <th>ページ数</th>
+                        <td th:text="${review.pages}"></td>
+                    </tr>
+                    <tr>
+                        <th>価格</th>
+                        <td th:text="${review.price}"></td>
+                    </tr>
+                    <tr>
+                        <th>購入日</th>
+                        <td th:text="${review.purchaseDate}"></td>
+                    </tr>
+                    <tr>
+                        <th>記録日</th>
+                        <td th:text="${review.recordingDate}"></td>
+                    </tr>
+                    <tr>
+                        <th>感想</th>
+                        <td th:text="${review.content}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <span  class="edit" th:if="${userId==loginUser?.id}">
+            <a th:href="@{/reviews/edit/{id}(id=${review.id})}"><img src="/img/Edit.png">編集</a>
+        </span>
+    </main>
+    <footer></footer>
+</body>
+
+</html>

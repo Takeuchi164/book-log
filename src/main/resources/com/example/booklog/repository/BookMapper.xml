@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.booklog.repository.BookMapper">
+	<!--selectByBook用ResultMap-->
+	<resultMap id="BookMap" type="com.example.booklog.entity.Book">
+		<id property="id" column="id"/>
+		<result property="title" column="title"/>
+		
+		<!-- Authorのマッピング -->
+		<association property="author" javaType="com.example.booklog.entity.Author">
+			<id property="id" column="author_id"/>
+			<result property="name" column="author_name"/>
+		</association>
+		
+		<!-- Publisherのマッピング -->
+		<association property="publisher" javaType="com.example.booklog.entity.Publisher">
+			<id property="id" column="publisher_id"/>
+			<result property="name" column="publisher_name"/>
+		</association>
+	</resultMap>
+
+	<select id="selectByAuthorName" resultType="com.example.booklog.entity.Author">
+		select id,name
+		from authors
+		where name=#{name}
+	</select>
+	
+	<insert id="createAuthor" useGeneratedKeys="true" keyProperty="id">
+		insert into authors(name)
+		values(#{name})
+	</insert>
+
+	<select id="selectByPubName" resultType="com.example.booklog.entity.Publisher">
+		select id,name
+		from publishers
+		where name=#{name}
+	</select>
+	
+	<insert id="createPublisher" useGeneratedKeys="true" keyProperty="id">
+		insert into publishers(name)
+		values(#{name})
+	</insert>
+	
+	<select id="selectByGenreId" resultType="com.example.booklog.entity.Genre">
+		select id,name
+		from genres
+		where id=#{id}
+	</select>
+	
+	<insert id="createGenre" useGeneratedKeys="true" keyProperty="id">
+		insert into genres(name)
+		values(#{name})
+	</insert>
+	
+	<select id="selectByProgId" resultType="com.example.booklog.entity.Progress">
+		select id,name
+		from progresses
+		where id=#{id}
+	</select>
+	
+	<insert id="createProgress" useGeneratedKeys="true" keyProperty="id">
+		insert into progresses(name)
+		values(#{name})
+	</insert>
+
+	<select id="selectByBook" resultMap="BookMap">
+		select
+			b.id,
+			b.title,
+			a.id as author_id,
+			a.name as author_name,
+			p.id as publisher_id,
+			p.name as publisher_name
+		from books b
+		join authors a on b.authorId=a.id
+		join publishers p on b.publisherId=p.id
+		where b.title=#{title}
+			and b.authorId=#{author.id}
+			and b.publisherId=#{publisher.id}
+	</select>
+
+	<insert id="createBook" useGeneratedKeys="true" keyProperty="id">
+		insert into books(title,authorId,publisherId)
+		values(#{title},#{author.id},#{publisher.id})
+	</insert>
+
+</mapper>
