@@ -54,3 +54,6 @@ LinuxやMac環境での動作確認は行っていません。
 # License
 Icons and UI foundations from Simple Design System by Figma / Licensed under CC BY 4.0 (Colors modified)
 （アイコンおよびUI基盤：Figma「Simple Design System」を使用／CC BY 4.0ライセンス／色を変更して利用）
+
+This project is licensed under the [MIT License](LICENSE).
+(このプロジェクトは [MIT License](LICENSE) の下で公開されています。)
